@@ -5,7 +5,7 @@
 # - usuário sem privilégio (UID 10001) e código somente leitura
 # - nenhum segredo: tudo chega por variável de ambiente em tempo de execução
 
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
@@ -15,7 +15,7 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt \
     && /opt/venv/bin/pip uninstall --yes pip
 
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 # Versão (SHA do commit) gravada na imagem pelo pipeline; aparece em /health.
 ARG APP_VERSION=dev
 ENV PYTHONDONTWRITEBYTECODE=1 \
